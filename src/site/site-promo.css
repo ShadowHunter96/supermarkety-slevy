@@ -1,4 +1,4 @@
-/* Wraps <main> and the restaurant tip. The tip keeps its own red and gold on light and dark pages. */
+/* Wraps <main> and the restaurant tip, which stays out of the content's width. The tip keeps its own red and gold on light and dark pages. */
 .promo-layout {
   display: flex;
   flex-direction: column;
@@ -94,40 +94,57 @@
   }
 }
 
-/* Wide screens: a sidebar column that stays in view while scrolling. */
-@media (min-width: 1280px) {
-  .promo-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
-    /* Wider than the pages' full-bleed bands (up to 36px beyond their content), so nothing runs under the panel. */
-    gap: 48px;
-    align-items: start;
-    padding-right: 24px;
-  }
-
-  .site-promo {
-    order: 0;
-    position: sticky;
-    top: 24px;
+/*
+ * Wide screens: a panel fixed in the free margin right of the content, so the page keeps its full
+ * width and nothing wraps. It appears only when the margin fits the panel (160px), the bands that
+ * run past the content (24px on the deals and flights pages, 36px on Eurojackpot) and small gaps;
+ * narrower screens keep the banner above the content.
+ */
+@media (min-width: 1644px) {
+  .site-promo:not(.site-promo--wide) {
+    position: fixed;
+    top: 96px;
+    right: 8px;
     z-index: 6;
-    width: auto;
-    margin: 24px 0 0;
+    width: 160px;
+    margin: 0;
   }
+}
 
-  .site-promo-link {
+@media (min-width: 1868px) {
+  .site-promo--wide {
+    position: fixed;
+    top: 96px;
+    right: 8px;
+    z-index: 6;
+    width: 160px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1644px) {
+  .site-promo:not(.site-promo--wide) .site-promo-link {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    padding: 18px;
+    gap: 10px;
+    padding: 16px;
   }
 
-  .site-promo-mark {
-    width: 52px;
-    height: 52px;
-    font-size: 28px;
+  .site-promo:not(.site-promo--wide) .site-promo-cta {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1868px) {
+  .site-promo--wide .site-promo-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
   }
 
-  .site-promo-cta {
+  .site-promo--wide .site-promo-cta {
     align-self: stretch;
     text-align: center;
   }

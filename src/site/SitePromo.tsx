@@ -1,12 +1,12 @@
 import './site-promo.css'
 
 /**
- * A tip for the author's restaurant website. On wide screens it is a sticky sidebar next to the
- * page content; on narrow screens a compact banner above the content.
+ * A tip for the author's restaurant website. On wide screens it is a panel in the free margin right
+ * of the content; otherwise a compact banner above the content.
  */
-export function SitePromo() {
+export function SitePromo({ wide = false }: { wide?: boolean }) {
   return (
-    <aside className="site-promo" aria-label="Doporučujeme">
+    <aside className={wide ? 'site-promo site-promo--wide' : 'site-promo'} aria-label="Doporučujeme">
       <a className="site-promo-link" href="https://hualongzhai.cz/" target="_blank" rel="noopener">
         <span className="site-promo-mark" aria-hidden="true">龍</span>
         <span className="site-promo-text">
