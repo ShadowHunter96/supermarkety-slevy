@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:49:48.451Z",
+  "updatedAt": "2026-12-16T22:02:16.351Z",
   "products": {
     "albert|albert trvanlive mleko 3 5|1l": {"store":"albert","name":"Albert Trvanlivé mléko 3,5%","category":"milk","unitLabel":"l","offers":[{"firstSeen":"2026-12-16","lastSeen":"2026-12-16","validFrom":null,"validTo":null,"price":16.9,"oldPrice":24.9,"loyaltyPrice":11.9,"unitPrice":16.9}]},
     "albert|albertovo cerstve kure bez drobu a 2 ctvrtky|1kg": {"store":"albert","name":"Albertovo čerstvé Kuře bez drobů a 2 čtvrtky","category":"chicken","unitLabel":"kg","offers":[{"firstSeen":"2026-12-12","lastSeen":"2026-12-12","validFrom":"2026-12-09","validTo":"2026-12-15","price":59.9,"oldPrice":99.9,"loyaltyPrice":null,"unitPrice":59.9}]},
