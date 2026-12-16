@@ -12,7 +12,7 @@ export function SitePromo({ wide = false }: { wide?: boolean }) {
         <span className="site-promo-text">
           <span className="site-promo-label">Tip na jídlo</span>
           <strong>Restaurace Hua Long Zhai</strong>
-          <span className="site-promo-description">Domácí čínská kuchyně podle rodinných receptů, Praha 10 – Vršovice</span>
+          <span className="site-promo-description">Domácí čínská kuchyně podle rodinných receptů, Vladislavova 50/11, Praha – Nové Město</span>
         </span>
         <span className="site-promo-cta">hualongzhai.cz <span aria-hidden="true">↗</span></span>
       </a>
