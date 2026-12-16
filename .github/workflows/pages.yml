@@ -90,6 +90,8 @@ jobs:
   deploy:
     name: Zveřejnit web
     needs: build
+    # Without this the deploy is skipped whenever update-data was skipped (on a push).
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
