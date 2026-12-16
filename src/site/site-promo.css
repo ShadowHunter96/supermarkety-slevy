@@ -99,7 +99,8 @@
   .promo-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 8px;
+    /* Wider than the pages' full-bleed bands (up to 36px beyond their content), so nothing runs under the panel. */
+    gap: 48px;
     align-items: start;
     padding-right: 24px;
   }
@@ -108,6 +109,7 @@
     order: 0;
     position: sticky;
     top: 24px;
+    z-index: 6;
     width: auto;
     margin: 24px 0 0;
   }
