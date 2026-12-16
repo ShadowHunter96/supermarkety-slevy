@@ -6,6 +6,7 @@ import { CATEGORIES, STORES, cheapestDeal, currentDeals, formatDay, formatOfferC
 import { offerStats, type PriceHistory } from './priceHistory'
 import { PriceHistoryPanel } from './PriceHistoryPanel'
 import { SiteNav } from '../site/SiteNav'
+import { SitePromo } from '../site/SitePromo'
 import { StoreLogo } from './StoreLogo'
 import { applyTheme, currentTheme } from './theme'
 import type { CategoryId, Deal, DealsData, StoreId } from './types'
@@ -118,6 +119,7 @@ export function DealsApp() {
         </div>
       </header>
 
+      <div className="promo-layout">
       <main>
         <section className="deals-hero">
           <p className="deals-eyebrow">Akční nabídky Lidlu, Kauflandu, Albertu, Penny a Makra</p>
@@ -248,6 +250,8 @@ export function DealsApp() {
           )
         })}
       </main>
+      <SitePromo />
+      </div>
 
       <footer className="deals-footer">
         <SiteNav current="slevy" />

@@ -1,0 +1,132 @@
+/* Wraps <main> and the restaurant tip. The tip keeps its own red and gold on light and dark pages. */
+.promo-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.promo-layout > main {
+  min-width: 0;
+}
+
+.site-promo {
+  order: -1;
+  width: min(100% - 32px, 720px);
+  margin: 12px auto 0;
+}
+
+.site-promo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: #fff8e7;
+  background: linear-gradient(150deg, #8f1d1d, #b3261e);
+  border: 1px solid #d4a73a;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgb(80 10 10 / 18%);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.site-promo-link:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.site-promo-link:focus-visible {
+  outline: 3px solid #d4a73a;
+  outline-offset: 2px;
+}
+
+.site-promo-mark {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: #8f1d1d;
+  background: #f2c94c;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.site-promo-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.site-promo-label {
+  color: #f2c94c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-promo-text strong {
+  font-size: 15px;
+}
+
+.site-promo-description {
+  opacity: 0.9;
+}
+
+.site-promo-cta {
+  flex: none;
+  padding: 7px 12px;
+  color: #8f1d1d;
+  background: #f2c94c;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .site-promo-description,
+  .site-promo-cta {
+    display: none;
+  }
+}
+
+/* Wide screens: a sidebar column that stays in view while scrolling. */
+@media (min-width: 1280px) {
+  .promo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 8px;
+    align-items: start;
+    padding-right: 24px;
+  }
+
+  .site-promo {
+    order: 0;
+    position: sticky;
+    top: 24px;
+    width: auto;
+    margin: 24px 0 0;
+  }
+
+  .site-promo-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .site-promo-mark {
+    width: 52px;
+    height: 52px;
+    font-size: 28px;
+  }
+
+  .site-promo-cta {
+    align-self: stretch;
+    text-align: center;
+  }
+}
