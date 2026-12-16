@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/slevy-favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <meta name="description" content="Aktuální akční ceny kuřete, lososa, tuňáka, kalamárů, chobotnice, mléka a pizzy v Lidlu, Kauflandu a Albertu, porovnané podle jednotkové ceny." />
+    <title>Slevy v supermarketech</title>
+    <script>
+      // Applies the saved or system theme before the first paint; see src/deals/theme.ts.
+      (function () {
+        var theme = 'light'
+        try {
+          var saved = localStorage.getItem('slevy-theme')
+          theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1512')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/deals/main.tsx"></script>
+  </body>
+</html>

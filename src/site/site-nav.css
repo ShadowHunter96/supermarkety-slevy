@@ -1,0 +1,62 @@
+/* Colours come from the surrounding footer, so the links fit both the light and the dark pages. */
+.site-nav {
+  width: 100%;
+  padding: 18px 0;
+}
+
+.site-nav-label {
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.75;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.site-nav-link strong {
+  font-size: 14px;
+}
+
+.site-nav-link > span {
+  opacity: 0.8;
+}
+
+a.site-nav-link:hover {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+a.site-nav-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: 2px;
+}
+
+.site-nav-link.is-current {
+  border-style: dashed;
+  opacity: 0.7;
+}

@@ -1,0 +1,95 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Dvakrát denně (6:15 a 18:15 SEČ) se obnoví slevy v supermarketech.
+    - cron: '15 5,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Stáhnout nové slevy
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      deals: ${{ steps.deals.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Slevy v supermarketech
+        id: deals
+        # A store that cannot be read keeps its last offers; the offers that were read are still saved.
+        continue-on-error: true
+        run: node scripts/update-deals.mjs
+      - id: commit
+        run: |
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Aktualizace slev"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deals-status:
+    name: Kontrola načtení slev
+    needs: update-data
+    if: needs.update-data.outputs.deals == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      # Fails the run so that GitHub sends a notification; the web is still published.
+      - run: |
+          echo "::error::Slevy z některého obchodu se nepodařilo načíst. Podrobnosti jsou v kroku 'Slevy v supermarketech'."
+          exit 1
+
+  deploy:
+    name: Sestavit a zveřejnit web
+    needs: update-data
+    # Pushes made by the job above do not trigger a new run, so the fresh data is published here.
+    if: >-
+      ${{ !cancelled() && (
+        needs.update-data.result == 'skipped' ||
+        (needs.update-data.result == 'success' &&
+          (needs.update-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'))
+      ) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
