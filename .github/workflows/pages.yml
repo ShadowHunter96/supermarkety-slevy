@@ -60,8 +60,8 @@ jobs:
           echo "::error::Slevy z některého obchodu se nepodařilo načíst. Podrobnosti jsou v kroku 'Slevy v supermarketech'."
           exit 1
 
-  deploy:
-    name: Sestavit a zveřejnit web
+  build:
+    name: Sestavit web
     needs: update-data
     # Pushes made by the job above do not trigger a new run, so the fresh data is published here.
     if: >-
@@ -71,13 +71,6 @@ jobs:
           (needs.update-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'))
       ) }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -91,5 +84,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Deploying in its own job, as GitHub's Pages starter workflow does, gives the uploaded artifact
+  # time to appear; deploying in the same job right after the upload sometimes found no artifact.
+  deploy:
+    name: Zveřejnit web
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
