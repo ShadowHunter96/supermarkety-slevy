@@ -1,12 +1,13 @@
 import './site-nav.css'
 
-export type SitePage = 'eurojackpot' | 'slevy' | 'letenky'
+export type SitePage = 'eurojackpot' | 'slevy' | 'letenky' | 'boty'
 
 // Every project is published from its own repository, so each has its own address.
 const PAGES: { id: SitePage; url: string; title: string; description: string }[] = [
   { id: 'eurojackpot', url: 'https://shadowhunter96.github.io/eurojackpot-prehled/', title: 'Eurojackpot přehled', description: 'Výsledky losování a statistiky čísel' },
   { id: 'slevy', url: 'https://shadowhunter96.github.io/supermarkety-slevy/', title: 'Slevy v supermarketech', description: 'Nejlevnější akce v Lidlu, Kauflandu a dalších' },
   { id: 'letenky', url: 'https://shadowhunter96.github.io/letenky/', title: 'Letenky z Prahy', description: 'Nejlevnější jednosměrné lety do 300 Kč' },
+  { id: 'boty', url: 'https://shadowhunter96.github.io/hlidani-bot/', title: 'Hlídání bot', description: 'Cena a sklad tenisek ve velikosti 43' },
 ]
 
 type Props = {

@@ -30,7 +30,7 @@ Kliknutím na kartu nabídky (nebo na „Historie ceny“) se otevře postranní
 
 Workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) web sestaví a zveřejní při každém pushi do větve `main`, dvakrát denně (v 6:15 a 18:15 SEČ) obnoví slevy a při ručním spuštění v záložce **Actions** (**Run workflow**) udělá obojí. V repozitáři musí být v **Settings → Pages → Source** zvoleno **GitHub Actions**.
 
-Navigace na další projekty (Eurojackpot přehled, Letenky z Prahy) je v patičce ([`SiteNav.tsx`](./src/site/SiteNav.tsx)). Projekt se původně vyvíjel v repozitáři [eurojackpot-prehled](https://github.com/ShadowHunter96/eurojackpot-prehled), odkud převzal i dosavadní historii cen.
+Navigace na další projekty (Eurojackpot přehled, Letenky z Prahy, Hlídání bot) je v patičce ([`SiteNav.tsx`](./src/site/SiteNav.tsx)). Projekt se původně vyvíjel v repozitáři [eurojackpot-prehled](https://github.com/ShadowHunter96/eurojackpot-prehled), odkud převzal i dosavadní historii cen.
 
 ## Lokální spuštění
 
